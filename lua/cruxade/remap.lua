@@ -55,3 +55,13 @@ vim.keymap.set("n", "G", "G$", { desc = "G but it goes to the end of the line." 
 vim.keymap.set("n", "o", "o<esc>", { desc = "o but it doesn't enter insert mode" })
 vim.keymap.set("n", "O", "O<esc>", { desc = "O but it doesn't enter insert mode" })
 vim.keymap.set("n", "<leader>ww", ":set wrap!<CR>:set linebreak<CR>", { desc = "toggle word wrap" })
+
+vim.keymap.set("n", "<leader>cd", function()
+	local current = vim.fn.getcwd()
+	local target = vim.g.previous_dir or vim.fn.stdpath("config")
+
+	vim.g.previous_dir = current
+	vim.cmd.cd(target)
+
+	vim.notify("Changed directory to: " .. target, vim.log.levels.INFO)
+end, { desc = "Toggle between config and previous directory" })
