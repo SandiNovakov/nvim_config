@@ -18,6 +18,7 @@ local languages = {
 	"plsql",
 	"python",
 	"sql",
+	"teal",
 	"toml",
 	"typescript",
 	"vim",

@@ -65,3 +65,10 @@ vim.keymap.set("n", "<leader>cd", function()
 
 	vim.notify("Changed directory to: " .. target, vim.log.levels.INFO)
 end, { desc = "Toggle between config and previous directory" })
+
+vim.keymap.set("n", "<leader>xd", function()
+	local enabled = not vim.diagnostic.is_enabled()
+	vim.diagnostic.enable(enabled)
+
+	vim.notify("Diagnostics " .. (enabled and "enabled" or "disabled"), vim.log.levels.INFO)
+end, { desc = "Toggle diagnostics" })
